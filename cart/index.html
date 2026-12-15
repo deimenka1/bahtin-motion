@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart subtotal regression | Bahtin Research Desk</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#153743;font:17px/1.55 system-ui,sans-serif;margin:0}main{width:min(92%,930px);margin:auto;padding:42px 0}header,footer{font:600 13px/1.6 ui-monospace,monospace;border-block:1px solid #9caeae;padding:13px 0}h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.04em;margin:36px 0 18px}p{max-width:68ch}h2{font-size:22px;line-height:1.25;letter-spacing:-.025em}section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0 32px}article{background:white;border:1px solid #ccd6d5;padding:18px;border-radius:12px}article p{font-size:15px}img{display:block;width:100%;height:auto;border:1px solid #dde5e5}strong{color:#ae3829}b{color:#006752}a{color:#135f79;text-underline-offset:3px}footer{margin-top:32px}@media(max-width:690px){section{grid-template-columns:1fr}main{padding:24px 0}}
+</style></head><body><main>
+<header>BAHTIN RESEARCH DESK &nbsp; / &nbsp; WEB QA &nbsp; / &nbsp; SYNTHETIC TEST</header>
+<h1>Two lamps in the cart.<br>One lamp in the subtotal.</h1>
+<p>A quantity check alone passed on both versions. Checking the subtotal against the unit price caught the error in the deliberately broken version.</p>
+<h2>Reproduction steps</h2>
+<ol><li>Start with an empty draft. Select “Add one” for the $16 Birch lamp. Both versions showed <a href="demo-1.png">one unit and a $16 subtotal</a>.</li>
+<li>Select “Set quantity to two”. Expect two units at $16 each, for a $32 subtotal before shipping or tax. No discount applies.</li></ol>
+<section>
+<article><strong>FAIL · seeded defect</strong><h2>2 units · $16 displayed</h2><a href="seeded-2.png"><img src="seeded-2.png" width="1200" height="657" alt="Chrome screenshot showing quantity two and incorrect subtotal of 16 dollars"></a><p>The fixture kept the original unit price in the subtotal. The displayed amount was $16 too low.</p></article>
+<article><b>PASS · reference version</b><h2>2 units · $32 displayed</h2><a href="demo-2.png"><img src="demo-2.png" width="1200" height="657" alt="Chrome screenshot showing quantity two and correct subtotal of 32 dollars"></a><p>The same clicks produced a subtotal equal to the unit price multiplied by the selected quantity.</p></article>
+</section>
+<h2>What the evidence covers</h2>
+<p>Two isolated local runs in headless desktop Chrome 159.0.8154.59 on macOS, driven through WebDriver. The check read the displayed quantity and subtotal after each click. Select any screenshot to inspect it at full size.</p>
+<p>These are synthetic pages created for this demonstration. No merchant site, payment, backend order or mobile device was involved.</p>
+<footer>AI-generated test and report for Dmitri Bahtin &nbsp; · &nbsp; <a href="https://gist.github.com/deimenka1/73a352981d03d36569c039b2e7af79f9#file-checkout-md">Shopping assistant test design</a></footer>
+</main></body></html>
